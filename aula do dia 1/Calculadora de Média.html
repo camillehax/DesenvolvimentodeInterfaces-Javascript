@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<!-- saved from url=(0094)https://salaonline.ceub.br/pluginfile.php/343863/mod_resource/content/1/index_calculadora.html -->
+<html lang="pt-BR"><!--
+  CEUB · Desenvolvimento de Interface · Unidade 6
+  Calculadora de média com HTML, Bootstrap e Vue 3
+
+  Como usar: salve como index.html e abra no navegador com acesso à internet.
+  Aplicações:
+  - Portal acadêmico: simular a média e a situação do estudante.
+  - Pesquisa de satisfação: calcular a média de duas avaliações de mesmo peso.
+  - Formulário de inscrição: reaproveitar a grade responsiva e a validação dos campos.
+  Ao adaptar o exemplo, revise os limites, a fórmula e a regra de classificação.
+--><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <!--
+    UTF-8 permite acentos. A configuração viewport ajusta a página à largura
+    do dispositivo.
+  -->
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calculadora de Média</title>
+  <!--
+    Bootstrap fornece estilos e uma grade responsiva, úteis em formulários de
+    cadastro e inscrições.
+  -->
+  <link rel="stylesheet" href="./Calculadora de Média_files/bootstrap.min.css">
+</head>
+<body>
+  <!--
+    Área principal da página. O Vue controla os elementos dentro de #app.
+  -->
+  <main id="app" class="container py-4" data-v-app=""><h1>Calculadora de Média</h1><p>Informe duas notas de 0 a 10. Os dois campos são obrigatórios.</p><!--
+      A grade row g-3 cria espaçamento entre campos. Ao enviar pelo botão ou
+      pelo Enter, o Vue chama calcular. O modificador .prevent impede o
+      recarregamento da página.
+    --><form class="row g-3"><!--
+        Em telas estreitas, o campo ocupa 12 colunas. A partir de 768 px,
+        ocupa 6 e pode ficar ao lado do outro.
+      --><div class="col-12 col-md-6"><!--
+          O atributo for aponta para o id do campo. Isso permite clicar no
+          rótulo para focalizar a entrada.
+        --><label for="nota1" class="form-label">Nota 1</label><!--
+          required exige preenchimento, min e max limitam a nota e step="any"
+          aceita decimais. v-model.number sincroniza a entrada numérica com
+          nota1 e @input limpa o resultado anterior.
+        --><input id="nota1" class="form-control" type="number" min="0" max="10" step="any" required=""></div><div class="col-12 col-md-6"><label for="nota2" class="form-label">Nota 2</label><!--
+          O segundo campo usa as mesmas regras e guarda seu valor
+          separadamente em nota2.
+        --><input id="nota2" class="form-control" type="number" min="0" max="10" step="any" required=""></div><div class="col-12"><!--
+          O botão envia o formulário e aciona a validação nativa do navegador.
+        --><button type="submit" class="btn btn-primary">Calcular</button></div></form><!--
+      O Vue insere a mensagem no parágrafo. role="status" permite que leitores
+      de tela anunciem a atualização.
+    --><p class="mt-3" role="status"></p><footer class="mt-4 text-body-secondary"> Profa. Kadidja Valéria · Desenvolvimento de Interface · Unidade 6 </footer></main>
+
+  <!--
+    O navegador carrega o Vue 3 de uma CDN. O exemplo precisa de internet para
+    carregar Vue e Bootstrap.
+  -->
+  <script src="./Calculadora de Média_files/vue.global.js.download"></script>
+  <script>
+    // Cria a aplicação Vue. A chamada mount conecta a aplicação ao elemento #app.
+    Vue.createApp({
+      // Define o estado inicial. As mudanças nesses valores atualizam a interface.
+      data() {
+        return {
+          nota1: '',
+          nota2: '',
+          resultado: ''
+        }
+      },
+      // Agrupa as funções chamadas pelos eventos do formulário.
+      methods: {
+        // Apaga a mensagem quando alguma nota muda, evitando exibir uma média desatualizada.
+        limpar() {
+          this.resultado = ''
+        },
+        calcular() {
+          // Calcula a média aritmética simples. A mesma fórmula vale para duas medições com o mesmo peso.
+          const media = (this.nota1 + this.nota2) / 2
+          // Aplica a regra da atividade. A situação é decidida usando a média antes da formatação.
+          let situacao = 'Em recuperação'
+          if (media >= 7) {
+            situacao = 'Aprovado'
+          }
+          // Calcula a média aritmética simples. A mesma fórmula vale para duas medições com o mesmo peso.
+          // Exibe a média em português do Brasil, com vírgula decimal e pelo menos uma casa.
+          const mediaFormatada = media.toLocaleString('pt-BR', {
+            minimumFractionDigits: 1,
+            maximumFractionDigits: 20
+          })
+          // Atualiza o estado. O Vue mostra a nova mensagem automaticamente.
+          this.resultado = 'Média ' + mediaFormatada + ' · ' + situacao
+        }
+      }
+    }).mount('#app')
+  </script>
+
+
+</body></html>
